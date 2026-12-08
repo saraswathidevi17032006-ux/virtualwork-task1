@@ -14,7 +14,6 @@ Requirements: Python 3.10 or newer.
 
 ### Windows (PowerShell)
 ```powershell
-cd virtualworks-full-stack-development-task-1\starter
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python app.py
@@ -22,7 +21,6 @@ python -m venv .venv
 
 ### macOS / Linux
 ```bash
-cd virtualworks-full-stack-development-task-1/starter
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python app.py
@@ -39,10 +37,9 @@ Open `http://127.0.0.1:5000` in your browser (if port 5000 is busy, set `PORT=50
 > **Timestamp note:** `created_at` is stored using SQLite's `CURRENT_TIMESTAMP` (UTC) and displayed as-is in the UI.
 
 ## How it was tested
-With the Flask server running, run the automated checker from `virtualworks-full-stack-development-task-1/`:
+With the Flask server running, run the automated checker in a second terminal:
 
 ```powershell
-cd virtualworks-full-stack-development-task-1
 python check_notes.py
 ```
 Result: `7 passed, 0 failed` (verifies `GET /notes`, `400` rejection for empty/whitespace/missing/non-string/non-JSON payloads, `201` creation, newest-first ordering, and required fields).
@@ -55,18 +52,15 @@ Result: `2 passed, 0 failed` (verifies notes persist in `notes.db` after restart
 
 ## Project structure
 ```text
-README.md                                    Project documentation
-screenshot.png                               Running application screenshot
-virtualworks-full-stack-development-task-1/
-  api_contract.md                            API specification
-  check_notes.py                             Automated server verification script
-  starter/
-    app.py                                   Flask server, SQLite setup, and API routes
-    requirements.txt                         Python dependencies (Flask)
-    static/
-      index.html                             Single-page HTML structure
-      app.js                                 Fetch API calls and DOM rendering
-      style.css                              Page styling
+app.py              Flask server, SQLite setup, and API routes
+requirements.txt    Python dependencies (Flask)
+check_notes.py      Automated server verification script
+static/
+  index.html        Single-page HTML structure
+  app.js            Fetch API calls and DOM rendering
+  style.css         Page styling
+README.md           Setup, API, and test documentation
+screenshot.png      Running application screenshot
 ```
 
 ## What I learned
